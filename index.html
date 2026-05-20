@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Galaxy Scent</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:#07070a;
+    color:white;
+}
+
+/* NAV */
+
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    padding:20px 70px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(0,0,0,0.7);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+    z-index:1000;
+}
+
+.logo{
+    font-size:1.8rem;
+    font-weight:800;
+    color:#b08d57;
+    letter-spacing:2px;
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#b08d57;
+}
+
+/* CART BTN */
+
+.cart-btn{
+    background:#b08d57;
+    color:black;
+    padding:10px 18px;
+    border-radius:30px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.cart-btn:hover{
+    transform:scale(1.05);
+}
+
+/* SECTIONS */
+
+section{
+    min-height:100vh;
+    padding:120px 70px;
+}
+
+/* HERO */
+
+#home{
+    display:flex;
+    align-items:center;
+}
+
+.hero{
+    width:100%;
+    height:85vh;
+    border-radius:30px;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url('https://images.unsplash.com/photo-1523293182086-7651a899d37f?q=80&w=1600&auto=format&fit=crop');
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+
+    box-shadow:0 20px 60px rgba(0,0,0,0.6);
+}
+
+.hero h1{
+    font-size:5rem;
+    color:#b08d57;
+    margin-bottom:20px;
+}
+
+.hero p{
+    max-width:700px;
+    font-size:1.2rem;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+.hero button{
+    padding:14px 35px;
+    border:none;
+    border-radius:30px;
+    background:#b08d57;
+    color:black;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.hero button:hover{
+    background:white;
+}
+
+/* TITLE */
+
+.title{
+    text-align:center;
+    font-size:3rem;
+    margin-bottom:50px;
+    color:#b08d57;
+}
+
+/* PRODUCTS */
+
+.products-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+    gap:30px;
+}
+
+.product{
+    background:#111;
+    border-radius:20px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.08);
+    transition:0.3s;
+}
+
+.product:hover{
+    transform:translateY(-10px);
+}
+
+.product img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+}
+
+.product-content{
+    padding:20px;
+}
+
+.product h2{
+    margin-bottom:10px;
+}
+
+.price{
+    color:#b08d57;
+    font-weight:700;
+    margin-bottom:15px;
+}
+
+.product button{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#b08d57;
+    color:black;
+    font-weight:700;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+/* ABOUT */
+
+.about{
+    max-width:900px;
+    margin:auto;
+    background:#111;
+    padding:50px;
+    border-radius:25px;
+    line-height:2;
+}
+
+/* CONTACT */
+
+.contact{
+    text-align:center;
+}
+
+.socials{
+    margin-top:30px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+.socials a{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#111;
+    color:white;
+    font-size:1.3rem;
+    transition:0.3s;
+}
+
+.socials a:hover{
+    background:#b08d57;
+    color:black;
+    transform:translateY(-5px);
+}
+
+/* CART MODAL */
+
+.cart-modal{
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:400px;
+    height:100vh;
+    background:#0f0f0f;
+    padding:25px;
+    transition:0.4s;
+    z-index:2000;
+    border-left:1px solid rgba(255,255,255,0.1);
+}
+
+.cart-modal.active{
+    right:0;
+}
+
+.cart-header{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.close{
+    cursor:pointer;
+    font-size:1.5rem;
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    padding:15px 0;
+    border-bottom:1px solid #222;
+}
+
+.remove{
+    background:red;
+    border:none;
+    padding:5px 10px;
+    color:white;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+.checkout input,
+.checkout select{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:8px;
+    background:#1a1a1a;
+    color:white;
+}
+
+.checkout button{
+    width:100%;
+    margin-top:15px;
+    padding:12px;
+    background:#b08d57;
+    border:none;
+    font-weight:700;
+    cursor:pointer;
+    border-radius:10px;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:20px;
+    background:black;
+    margin-top:50px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+    nav{
+        flex-direction:column;
+        gap:15px;
+        padding:20px;
+    }
+
+    section{
+        padding:100px 20px;
+    }
+
+    .hero h1{
+        font-size:3rem;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAV -->
+
+<nav>
+
+    <div class="logo">GALAXY SCENT</div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="cart-btn" onclick="toggleCart()">
+        <i class="fa-solid fa-cart-shopping"></i>
+        Cart (<span id="cart-count">0</span>)
+    </div>
+
+</nav>
+
+<!-- HOME -->
+
+<section id="home">
+
+    <div class="hero">
+        <h1>GALAXY SCENT</h1>
+        <p>Luxury perfumes that bring cosmic elegance, confidence, and timeless scent experience.</p>
+        <a href="#products"><button>Shop Now</button></a>
+    </div>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section id="products">
+
+    <h1 class="title">Featured Perfumes</h1>
+
+    <div class="products-grid">
+
+        <div class="product">
+            <img src="https://fawahperfumes.com/wp-content/uploads/2022/07/YSL-Y-EDP-100ML-1024x1024.webp">
+            <div class="product-content">
+                <h2>YSL Y EDP</h2>
+                <p class="price">₱7,500</p>
+                <button onclick="addToCart('YSL Y EDP',7500)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="product">
+            <img src="https://product.hstatic.net/200000820781/product/aventus_moonrock_b1b4af76d3284914a060a55536282fc5_master.jpg">
+            <div class="product-content">
+                <h2>Creed Aventus</h2>
+                <p class="price">₱21,000</p>
+                <button onclick="addToCart('Creed Aventus',21000)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="product">
+            <img src="https://perfumedubai.com/cdn/shop/files/FR-00003517-2_1024x1024.jpg?v=1700473237">
+            <div class="product-content">
+                <h2>Creed Aventus Absolu</h2>
+                <p class="price">₱28,000</p>
+                <button onclick="addToCart('Aventus Absolu',28000)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="product">
+            <img src="https://eu.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-symphony-exceptional-creations--LP0249_PM1_Detail%20view.jpg">
+            <div class="product-content">
+                <h2>LV Symphony</h2>
+                <p class="price">₱32,000</p>
+                <button onclick="addToCart('LV Symphony',32000)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="product">
+            <img src="https://lanperfume.com/wp-content/uploads/2025/03/trai-nghiem-huong-nuoc-hoa-niche-sang-trong-cung-sospiro-vibrato.jpg">
+            <div class="product-content">
+                <h2>Suspiro Vibrato</h2>
+                <p class="price">₱15,500</p>
+                <button onclick="addToCart('Suspiro Vibrato',15500)">Add to Cart</button>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <h1 class="title">About Galaxy Scent</h1>
+
+    <div class="about">
+        We offer luxury niche perfumes inspired by elegance, confidence, and cosmic beauty. Every scent is carefully selected to match premium lifestyle standards.
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <h1 class="title">Contact Us</h1>
+
+    <div class="contact">
+        <p>Follow us on social media</p>
+
+        <div class="socials">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+        </div>
+    </div>
+
+</section>
+
+<!-- CART -->
+
+<div class="cart-modal" id="cartModal">
+
+    <div class="cart-header">
+        <h2>Your Cart</h2>
+        <span class="close" onclick="toggleCart()">✖</span>
+    </div>
+
+    <div id="cart-items"></div>
+
+    <h3>Total: ₱<span id="cart-total">0</span></h3>
+
+    <div class="checkout">
+
+        <input id="name" placeholder="Name">
+        <input id="address" placeholder="Address">
+
+        <select>
+            <option>GCash</option>
+            <option>Maya</option>
+            <option>COD</option>
+        </select>
+
+        <button onclick="checkout()">Place Order</button>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Galaxy Scent
+</footer>
+
+<script>
+
+let cart = [];
+
+function toggleCart(){
+    document.getElementById("cartModal").classList.toggle("active");
+}
+
+function addToCart(name, price){
+    cart.push({name, price});
+    updateCart();
+}
+
+function updateCart(){
+
+    let items = document.getElementById("cart-items");
+    let count = document.getElementById("cart-count");
+    let total = document.getElementById("cart-total");
+
+    items.innerHTML = "";
+
+    let sum = 0;
+
+    cart.forEach((c,i)=>{
+        sum += c.price;
+
+        items.innerHTML += `
+        <div class="cart-item">
+            <div>${c.name}<br>₱${c.price}</div>
+            <button class="remove" onclick="removeItem(${i})">X</button>
+        </div>`;
+    });
+
+    count.innerText = cart.length;
+    total.innerText = sum.toLocaleString();
+}
+
+function removeItem(i){
+    cart.splice(i,1);
+    updateCart();
+}
+
+function checkout(){
+    alert("Order placed!");
+    cart = [];
+    updateCart();
+    toggleCart();
+}
+
+</script>
+
+</body>
+</html>
